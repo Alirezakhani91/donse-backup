@@ -147,4 +147,78 @@ document.addEventListener('click', function (event) {
     var link = event.target instanceof Element ? event.target.closest('a[href^="tel:"]') : null;
     if (link) link.setAttribute('target', '_top');
 }, true);
+</script><script id="donse-floating-reception-fix">
+(function () {
+  'use strict';
+  // Only repair the fixed reception shortcut inside the embedded guest portal.
+  if (window.self === window.top) return;
+  const norm = s => String(s || '').replace(/[\s\u200c\u200e\u200f\u202a-\u202e]+/g, '');
+  const valid = s => /^\+?\d{7,15}$/.test(s);
+  const number = () => {
+    const n = String(window.DONSE_HOTEL?.phone || '').trim().replace(/[\s()-]/g, '');
+    return valid(n) ? n : '';
+  };
+  let overlay = null, original = null, savedTab = null, savedHidden = null, frame = 0;
+  function restore() {
+    if (!original) return;
+    if (savedTab === null) original.removeAttribute('tabindex'); else original.setAttribute('tabindex', savedTab);
+    if (savedHidden === null) original.removeAttribute('aria-hidden'); else original.setAttribute('aria-hidden', savedHidden);
+    original = null;
+  }
+  function findShortcut() {
+    const nodes = document.querySelectorAll('a,button,[role="button"],[onclick],span,small,strong,div');
+    for (const el of nodes) {
+      if (el === overlay || el.closest('#welcome-splash,dialog')) continue;
+      const text = norm(el.textContent);
+      if (text.length > 50 || !text.includes('پذیرش') || !text.includes('تماسمستقیم')) continue;
+      let p = el;
+      for (let i=0; p && p !== document.body && i<6; i++, p=p.parentElement) {
+        const style = getComputedStyle(p), rect = p.getBoundingClientRect();
+        if (style.position !== 'fixed' || rect.width < 24 || rect.height < 24 || rect.width > 240 || rect.height > 300) continue;
+        if (style.display === 'none' || style.visibility === 'hidden') continue;
+        const interactive = el.closest('a,button,[role="button"],[onclick]');
+        return {fixed:p, control: interactive && p.contains(interactive) ? interactive : p};
+      }
+    }
+    return null;
+  }
+  function refresh() {
+    frame=0;
+    // Do not cover dialogs or the opening animation.
+    if (document.querySelector('dialog[open],#welcome-splash')) { if(overlay) overlay.hidden=true; return; }
+    const found = findShortcut();
+    if (!found) { if(overlay) overlay.hidden=true; restore(); return; }
+    const actualLink = found.control.matches('a[href^="tel:"]') ? found.control : found.control.querySelector('a[href^="tel:"]');
+    const existing = actualLink ? actualLink.getAttribute('href').slice(4).trim().replace(/[\s()-]/g,'') : '';
+    const n = valid(existing) ? existing : number();
+    if (!n) { if(overlay) overlay.hidden=true; restore(); return; }
+    const rect = found.control.getBoundingClientRect();
+    if (!overlay) {
+      overlay = document.createElement('a');
+      overlay.id='donse-native-reception-link';
+      overlay.target='_top';
+      overlay.setAttribute('aria-label','تماس مستقیم با پذیرش');
+      overlay.style.cssText='position:fixed;display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:20px;touch-action:manipulation;cursor:pointer;';
+      document.body.appendChild(overlay);
+    }
+    if (original !== found.control) {
+      restore(); original=found.control;
+      savedTab=original.getAttribute('tabindex'); savedHidden=original.getAttribute('aria-hidden');
+      original.setAttribute('tabindex','-1'); original.setAttribute('aria-hidden','true');
+    }
+    overlay.href='tel:'+n;
+    const z=parseInt(getComputedStyle(found.fixed).zIndex,10);
+    Object.assign(overlay.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',zIndex:String(Number.isFinite(z)?Math.min(z+1,2147483647):1001)});
+    overlay.hidden=false;
+  }
+  function schedule(){ if(!frame) frame=requestAnimationFrame(refresh); }
+  // Keep the genuine anchor's default action; bypass the old JS dial handler.
+  window.addEventListener('click',function(e){if(overlay && (e.target===overlay || overlay.contains(e.target))) e.stopImmediatePropagation();},true);
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('scroll',schedule,{passive:true,capture:true});
+  window.addEventListener('load',schedule,{once:true});
+  document.addEventListener('DOMContentLoaded',schedule,{once:true});
+  schedule();
+})();
 </script></body></html>
