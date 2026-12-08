@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "notice": "مکان‌های ثبت‌شده در منابع عمومی؛ بررسی حضوری نشده‌اند. مختصات از Plus Code یا داده قبلی پروژه استخراج شده است.",
+  "places": [
+    {
+      "name": "زیتون توحید و وحید",
+      "city": "رودبار",
+      "product": "زیتون و روغن زیتون",
+      "lat": 36.8196125,
+      "lon": 49.4295469,
+      "source": "https://www.bizsouthasia.com/IR/tohid-and-vahid-olive-0911-134-1001",
+      "category": "souvenir",
+      "plus_code": "RC9H+RRV"
+    },
+    {
+      "name": "سوغات‌سرای داود نویدی",
+      "city": "لاهیجان",
+      "product": "چای محلی، کوکی و سوغات",
+      "lat": 37.2043625,
+      "lon": 50.0434531,
+      "source": "https://www.archivesouthasia.com/IR/سوغات-سرای-داود-نویدی-بورس-انواع-چای",
+      "category": "souvenir",
+      "plus_code": "623V+P9W"
+    },
+    {
+      "name": "مرکز خرید سوغات لیان",
+      "city": "لاهیجان",
+      "product": "سوغات و خرید محلی",
+      "lat": 37.1977125,
+      "lon": 50.0791406,
+      "source": "https://www.archivesouthasia.com/IR/souvenir-and-lian-shopping-center",
+      "category": "souvenir",
+      "plus_code": "53XH+3MJ"
+    },
+    {
+      "name": "صنایع دستی سفال شهرباران",
+      "city": "رشت",
+      "product": "سفال و صنایع دستی",
+      "lat": 37.2761625,
+      "lon": 49.5787344,
+      "source": "https://www.bizsouthasia.com/IR/فروشگاه-صنایع-دستی-سفال-شهرباران-0911-650-5476",
+      "category": "souvenir",
+      "plus_code": "7HGH+FF9"
+    },
+    {
+      "name": "برنج فروشی جنتی",
+      "city": "بندر انزلی",
+      "product": "برنج",
+      "lat": 37.4712125,
+      "lon": 49.4576719,
+      "source": "https://www.bizsouthasia.com/IR/برنج-فروشی-جنتی-0933-181-5638",
+      "category": "souvenir",
+      "plus_code": "FFC5+F3M"
+    },
+    {
+      "name": "برنج فروشی نیکخو",
+      "city": "آستانه اشرفیه",
+      "product": "برنج",
+      "lat": 37.2750625,
+      "lon": 49.9394219,
+      "source": "https://www.bizsouthasia.com/IR/برنج-فروشی-نیکخو-0935-742-3723",
+      "category": "souvenir",
+      "plus_code": "7WGQ+2QF"
+    },
+    {
+      "name": "بازار بزرگ رشت",
+      "city": "رشت",
+      "product": "بازار محلی و سوغات",
+      "lat": 37.2775125,
+      "lon": 49.5860781,
+      "source": "https://lastsecond.ir/attractions/3411-rasht-bazar",
+      "category": "souvenir"
+    }
+  ]
+}

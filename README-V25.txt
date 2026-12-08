@@ -1,0 +1,1 @@
+V25: replace index.html, guest.html, stay.html and add stay-inline.js. Existing hotel-config.js, stay-places.json and journey.html remain required. No separate stay experience. The old stay.html URL redirects to the integrated section. Weather shares the original page. Service requests remain locally prepared SMS drafts; menu is illustrative.

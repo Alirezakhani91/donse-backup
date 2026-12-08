@@ -1,0 +1,15 @@
+{
+  "unique": 3887,
+  "blocked": 14,
+  "duplicate_flagged": 106,
+  "shortlist": 387,
+  "leads": 5,
+  "by_category": {
+    "nature": 31,
+    "food": 103,
+    "stay": 46,
+    "wc": 95,
+    "fuel": 64,
+    "rest": 48
+  }
+}
